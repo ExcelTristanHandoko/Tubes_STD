@@ -324,7 +324,6 @@ void tampilSesiBelumKuotaMinimal(MLL& L, int minKuota) {
     }
 }
 
-// ---------- Dealokasi memori ----------
 
 void hapusBST(NodeBST*& T) {
     if (T != nullptr) {
@@ -358,6 +357,5 @@ void hapusSemuaData(MLL& L, NodeBST*& T) {
     }
     L.firstSesi = nullptr;
 
-    // Node BST dihapus terpisah; node Peserta sudah dihapus di atas
     hapusBST(T);
 }
