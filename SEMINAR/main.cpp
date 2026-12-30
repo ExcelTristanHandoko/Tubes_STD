@@ -4,18 +4,16 @@
 #include "seminar.h"
 using namespace std;
 
-// ---------- Input dan menu ----------
-
 void bersihkanInput() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
 void isiDataContoh(MLL& L, NodeBST*& T) {
-    tambahPeserta(L, T, "20260001", "Aditya Pratama", "Universitas Nusantara");
-    tambahPeserta(L, T, "20260002", "Bella Maharani", "Institut Teknologi Surabaya");
-    tambahPeserta(L, T, "20260003", "Citra Lestari", "Universitas Nusantara");
-    tambahPeserta(L, T, "20260004", "Dimas Saputra", "Politeknik Negeri");
-    tambahPeserta(L, T, "20260005", "Eka Wulandari", "Universitas Merdeka");
+    tambahPeserta(L, T, "1080725001", "Aditya Pratama", "Universitas Nusantara");
+    tambahPeserta(L, T, "1080725002", "Bella Maharani", "Institut Teknologi Surabaya");
+    tambahPeserta(L, T, "1080725003", "Citra Lestari", "Universitas Nusantara");
+    tambahPeserta(L, T, "1080725004", "Dimas Saputra", "Telkom University");
+    tambahPeserta(L, T, "1080725005", "Eka Wulandari", "Universitas Merdeka");
 
     tambahSesi(L, "S001", "Pengantar Kecerdasan Buatan", "Dr. Andi Wijaya",
                "Aula 1", 3, "09:00", "10:30");
@@ -26,11 +24,11 @@ void isiDataContoh(MLL& L, NodeBST*& T) {
     tambahSesi(L, "S004", "Pengembangan Basis Data", "Nadia Putri",
                "Ruang 203", 4, "13:00", "14:30");
 
-    daftarKeSesi(L, "20260001", "S001");
-    daftarKeSesi(L, "20260002", "S001");
-    daftarKeSesi(L, "20260003", "S001");
-    daftarKeSesi(L, "20260001", "S003");
-    daftarKeSesi(L, "20260004", "S003");
+    daftarKeSesi(L, "1080725001", "S001");
+    daftarKeSesi(L, "1080725002", "S001");
+    daftarKeSesi(L, "1080725003", "S001");
+    daftarKeSesi(L, "1080725004", "S003");
+    daftarKeSesi(L, "1080725005", "S003");
 }
 
 void menuUtama(MLL& L, NodeBST*& T) {
@@ -41,7 +39,7 @@ void menuUtama(MLL& L, NodeBST*& T) {
         cout << "2. Tambah sesi\n";
         cout << "3. Daftarkan peserta ke sesi\n";
         cout << "4. Hapus pendaftaran peserta\n";
-        cout << "5. Check-in peserta (BST)\n";
+        cout << "5. Check-in peserta\n";
         cout << "6. Tampilkan peserta\n";
         cout << "7. Tampilkan sesi\n";
         cout << "8. Tampilkan sesi terpopuler\n";
@@ -110,7 +108,7 @@ void menuUtama(MLL& L, NodeBST*& T) {
             cout << "NIM/ID peserta: "; getline(cin, nim);
             cout << "Kode sesi untuk check-in: "; getline(cin, kode);
             if (cariPesertaBST(T, nim) == nullptr) {
-                cout << "Peserta tidak ditemukan pada BST.\n";
+                cout << "Peserta tidak ditemukan.\n";
             } else if (checkInPeserta(L, T, nim, kode)) {
                 cout << "Check-in berhasil.\n";
             } else {

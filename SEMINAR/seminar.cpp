@@ -2,7 +2,6 @@
 #include "seminar.h"
 using namespace std;
 
-// ---------- Inisialisasi dan pencarian ----------
 
 void inisialisasiMLL(MLL& L) {
     L.firstPeserta = nullptr;
@@ -59,7 +58,6 @@ void insertBST(NodeBST*& T, Peserta* data) {
     }
 }
 
-// ---------- Tambah data ----------
 
 bool tambahPeserta(MLL& L, NodeBST*& T,
                    const string& nim, const string& nama,
@@ -113,7 +111,6 @@ bool tambahSesi(MLL& L, const string& kode, const string& judul,
     return berhasil;
 }
 
-// ---------- Operasi relasi MLL ----------
 
 int hitungPendaftarSesi(MLL& L, Sesi* target) {
     int jumlah = 0;
@@ -209,7 +206,6 @@ bool hapusPendaftaran(MLL& L, const string& nim, const string& kodeSesi) {
     return berhasil;
 }
 
-// ---------- Check-in dan laporan ----------
 
 void tampilSesiPeserta(Peserta* p) {
     cout << "\nSesi yang diikuti " << p->nama << " (" << p->nim << "):\n";
